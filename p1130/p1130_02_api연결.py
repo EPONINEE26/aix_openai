@@ -24,7 +24,8 @@ try :
         # 역할 부여 
         instructions = "당신은 주식전문가입니다. 해당 주식종목에 대해 분석해 주세요. \
             [오늘예측],[앞으로 전망]",
-        input  = message
+        input  = message,
+        max_output_tokens=600
 )
 except openai.APIError as error: 
     print('error: ', error)
@@ -36,5 +37,6 @@ result = response.output_text.strip()
 print('검색결과 : ') 
 print(result)
 print(f'응답 식별자 : , {response.id}')
+print(response)
 
 
