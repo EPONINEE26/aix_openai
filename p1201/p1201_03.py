@@ -76,6 +76,37 @@ def read_safe_request(prompt:str) -> str:
     
     return user_request
 
+
+# 반복문 
+# 올바른 여행지를 입력할 때까지 반복하는 함수
+def read_safe_request(prompt: str) -> str:
+    # 사용자가 올바른 학년과 수업 주제를 입력할 때까지 계속 반복함
+    while True:
+        # 1. 학년과 수업 주제 입력받기 (앞뒤 불필요한 공백 제거)
+        user_request = input(prompt).strip()
+
+        # 2. 아무것도 안 쓰고 엔터만 쳤을 때
+        if not user_request:
+            print('입력값이 없습니다. 다시 입력하세요.')
+            # 아래 코드는 건너뛰고 맨 위(while True)로 돌아가서 다시 입력받기
+            continue
+
+        # 3. 욕설이나 해킹 같은 위험한 단어를 썼을 때 (모더레이션 검사)
+        if is_flagged(user_request):
+            print('입력값이 위험한 내용입니다. 다시 입력하세요.')
+            # 아래 코드는 건너뛰고 맨 위(while True)로 돌아가서 다시 입력받기
+            continue
+
+        # 4. 오타나 이상한 단어를 썼는지 사용자가 직접 확인하기 ('여행지' -> '내용'으로 수정)
+        print(user_request)
+        if input('입력한 내용이 맞으면 1, 다시 입력하려면 2를 누르세요: ').strip() != '1':
+            print('잘못 입력하셨습니다. 다시 입력하세요.')
+            # 1번이 아니면 맨 위(while True)로 돌아가서 다시 입력받기
+            continue
+
+        # 5. 위 조건들을 모두 통과했으므로, 입력받은 값을 돌려주며 반복문과 함수 완전히 끝내기!
+        return user_request
+
 # =============================================================================           
 # 4. 모델요청 
 try : 

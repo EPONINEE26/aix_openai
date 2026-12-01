@@ -61,18 +61,27 @@ def is_flagged(text:str) -> bool:
 
 # =======================================================
 # 올바르고 안전한 값을 입력할 때까지 계속 다시 입력받도록 만드는 함수
-def read_safe_request(prompt:str) -> str:
+# 올바른 여행지를 입력받을 때까지 반복하는 함수 만들기
+# 여행지 입력받는 함수 시작
+def read_safe_request(prompt: str) -> str:
+    # 맞다고 할 때까지 계속 반복
     while True:
+        # 여행지 입력받기
         user_request = input(prompt).strip()
+
+        # 아무것도 안 썼으면
         if not user_request:
             print('입력값이 없습니다. 다시 입력하세요.')
+            # 맨 위로 돌아가서 다시 입력받기
             continue
 
-        if is_flagged(user_request):
-            print('입력값이 위험한 내용입니다. 다시 입력하세요.')
-            continue
+        # 입력한 여행지 화면에 보여주기
+        print(user_request)
 
-        return user_request
+        # 맞으면 1번 누르라고 물어보기
+        if input('맞으면 1, 다시 입력하려면 2를 누르세요: ').strip() == '1':
+            # 1번을 눌렀으니, 입력받은 여행지(user_request)를 최종 결과로 확정하고 끝내기!
+            return user_request
 
 # ========================================================
 try : 
