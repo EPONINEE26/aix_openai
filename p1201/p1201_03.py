@@ -75,12 +75,98 @@ def read_safe_request(prompt:str) -> str:
         print('입력값이 위함한 내용입니다. 다시 입력하세요.')
         raise SystemExit(0) # 프로그램 종료, 0 : 에러없이 종료됨, 1: 에러발생하고 종료됨
 
+# ==========================================================
+# api 에 전달할 입력 데이터 구성 
+# 입력 내용 앞에 캐시접두사를 붙여서 입력내용을 생성
+def build_cashed_input(user_request:str) -> list[dict[str,object]]:
+    '''고정 cash정보를 접두사로 붙여서 사용자 input과 함께 전달'''    
+    return [
+        {
+            'type': 'message',
+            'role': 'developer',
+            'content': [  # 외부 따옴표 제거 (리스트 형태로 변경)
+                {
+                    'type': 'input_text',
+                    'text': DEVELOPER_GUIDE,  # 변수라면 따옴표 제거
+                    'prompt_cache_breakpoint': {'mode': 'explicit'},
+                }
+            ],
+        },
+        {
+            'type': 'message',  # 'messge' 오타 수정
+            'role': 'user',
+            'content': [
+                {
+                    'type': 'input_text',
+                    'text': user_request,  # 변수라면 따옴표 제거
+                }
+            ],
+        },
+    ]
+
+# 모델 요청 ====================================================
+def create_lesson_plan(user_request:str):
+    '''요청을, 구조화 수업안으로 생성'''
+    try : 
+        response = client.responses.parse(   # 구조화된 형태로 받으려면 parse 
+            model='gpt-5.6',
+            input=build_cashed_input(user_request), # 접두사를 붙여 입력내용을 전달
+            text_format=LessionPlan,            
+        )
+                
+    except Exception as e:
+        print(f'에러코드 : {e}')
+            
 
 
+# 4. 모델요청 
+try : 
+    # 모더레이션 검사
+    first_request = read_safe_request(
+        "첫번째 학년과 수업 주제를 입력하세요 (예 : 3학년, 비누방울 수업) >> "
+    )
+    # first_request = input('''첫번째 학년과 수업 주제를 입력하세요 (예 : 3학년, 비누방울 수업) >> ''' ) 
+    print('첫번째 입력내용 안전검사 : 통과')
+    
+    # 캐시 기능 : 검색에서 고정 접두사를 만듬
+    # 실제 기업환경에 대한 내용, 정책, 업무지침, 업무메뉴얼 등등 포함해서 넣어놓으면 참고해서 만들어줘... 라고 설정할 수 있음
+    # instruction 과 같은 계념이지만, 한번만 지정해 놓으면 그 정의에 의헤 정보를 가져옴
+    CACHE_POLICY_LINE = (
+        "학습 목표와 활동은 직접 연결하고, 학생이 관찰 가능한 행동으로 목표를 작성합니다. "
+        "활동은 도입, 탐구, 공유, 정리의 흐름을 따르며 학습자 수준과 수업 시간을 고려합니다. "
+        "준비물은 학교에서 쉽게 구할 수 있는 것으로 제한하고 개인정보, 저작권, 신체 안전을 "
+        "함께 점검합니다. 교사는 결과를 그대로 사용하지 않고 학급 상황에 맞게 검토합니다."
+    )
 
+    # 1024개 이상의 길이여야 등록이 가능하 
+    # CACHE_REFERENCE = '\n'.join([f'공통설계기준 : {index:02d}:{CACHE_POLICY_LINE}' for i in range(1,26)])
 
+    CACHE_REFERENCE = ""
+    for index in range(1,26):                     
+        CACHE_REFERENCE += f'\n공통설계기준 : {index:02d}:{CACHE_POLICY_LINE}'    
+    
+    # CACHE_REFERENCE = '\n'.join(
+    #     f'공통설계기준 : {index:02d}:{CACHE_POLICY_LINE}' for i in range(1,26))
 
+    # print(CACHE_REFERENCE)  
 
+    DEVELOPER_GUIDE = ''' 
+        당신은 학교 수업 설계 전문가입니다.
+        반드시 LessonPlan 스키마를 따르고 정확히 두 개의 활동을 작성합니다.
+        각 활동은 5분 이상 30분 이하이며, 전체 활동 시간은 가능하면 45분 이내로 구성합니다.
+        입력과 관련 없는 정보를 임의로 만들지 말고 교육적으로 안전한 대안을 제시합니다.
+        [ 공통 수업 설계 참고 자료 ]
+        {CACHE_REFERENCE}
+        '''.strip()
+        
+    # 임의로 지정 / 관련 요청들이 캐시 그룹으로 사용됨
+    CACHE_KEY = 'lesson_planner_v1' 
+    
+    
+    
+                                
+except Exception as e:
+    print(f'에러코드 : {e}')
 
 
 

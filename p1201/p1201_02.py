@@ -36,17 +36,14 @@ def create_turn(user_input:str,previous_id:str | None):
     }
     
     if previous_id is not None:
-        request_options['previous_response.id'] = previous_id
+        request_options['previous_response_id'] = previous_id
         
     try : 
-        response = client.responses.create(**request_options)  
-        # response = client.responses.create(**request_options,stream=True)        
+        # response = client.responses.create(**request_options)  
+        response = client.responses.create(**request_options,stream=True)        
     except Exception as e:
-        print(f'에러코드 : ', {e})
-    
-    if not response.output_text.strip():
-        raise RuntimeError('응답이 없습니다. 모델이 응답하지 않았습니다.')
-    
+        print(f'에러코드 : ', {e})   
+
     return response 
 
 
@@ -63,8 +60,7 @@ first_response = create_turn(ingredients,previous_id = None)
 
 print()
 print('[ 첫번째 응답 ]')
-print(first_response.output_text)
-print(f'첫번째 response_id : {first_response.id}')
+print()
 
 for event in first_response:
     if event.type =='response.output_text.delta':
