@@ -21,7 +21,7 @@ client = OpenAI(api_key=api_key)
 # started_at = time.perf_counter() # 시간생성 - 시작시간 
 # first_delta_at = None # 첫번쩨 응답이 온 시간을저장 
 
-# # 5. 스티리밍방식에서 저장 
+# # 5. 스티리밍방식에서 저장    
 # pieces:list[str] = [] 
 # completed_response = None # 최종 응답 저장, 마지막에 완료되었다는 정보를 보내주면 저장하겠다는 의미
 
