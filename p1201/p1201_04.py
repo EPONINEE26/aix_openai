@@ -15,24 +15,29 @@ from pydantic import BaseModel, Field
 #======================================================
 class Activity(BaseModel):
     title:str = Field(description="여행 제목")
-    period:str = Field(description="여행 기간")
-    transport:str = Field(description="교통편")
-    schedule:str = Field(description="여행 일정")
-    travel_time: str = Field(description="이동 시간")
-    resturant:str = Field(description="식사 장소")
+    transport: str = Field(description="교통편 및 이동 시간")
+    schedule: str = Field(description="여행 기간 및 일정")
+    # period:str = Field(description="여행 기간")
+    # travel_time: str = Field(description="이동 시간")
+    restaurant:str = Field(description="식사 장소")
     place:str = Field(description="여행 장소")
     minutes:int = Field(ge=30,le=60, description="여행지 액티비티 (분)")    
     materials:str = Field(description="여행 준비 목록")
     steps : list[str] = Field(
         min_length=2,
         max_length=4,
-        description="순서대로 야행할 2~4개 여행 활동 단계"
+        description="순서대로 진행할 2~4개 여행 활동 단계"
     )
     safety_note:str = Field(description='안전과 개인정보 보호 안내')
+    
+    
+    
+    
 
 #======================================================
 class LessonPlan(BaseModel):
-    age:str = Field(description="여행 동행 연대")
+    # age:str = Field(description="여행 동행 연대")
+    companion: str = Field(description="여행 동행자 구성 및 연령대 (예: 30대 부부, 초등학생 자녀 동반 가족)"
     topie:str = Field(description="여행 주제")
     objectivity:str = Field(description="활동 가능한 액티비티 목표")
     activities:list[Activity] = Field(
@@ -172,18 +177,19 @@ def create_lessonPlan(user_request:str):
 def print_lesson_plan(label:str,plan:LessonPlan) -> None:
     print()
     print(f'{label}')
-    print(f'여행동행 대상 : {plan.age}') 
-    print(f'여행주제 : {plan.topie}')
+    # print(f'여행동행 대상 : {plan.age}') 
+    print(f"여행동행 대상 : {plan.companion}")
+    print(f'여행주제 : {plan.topic}')
     print(f'여행목표 : {plan.objectivity}')
 
     for index, activity in enumerate(plan.activities,start=1):
         print()
         print(f'여행제목.{index} : {activity.title}')
-        print(f'여행기간 : {activity.period}')
-        print(f'교통편 : {activity.transport}')
+        # print(f'여행기간 : {activity.period}')
+        print(f"교통편 : {activity.transport}")
         print(f'여행일정 : {activity.schedule}')
-        print(f'이동시간 : {activity.travel_time}') 
-        print(f'식사장소 : {activity.resturant}')
+        # print(f'이동시간 : {activity.travel_time}') 
+        print(f'식사장소 : {activity.restaurant}')
         print(f'여행장소 : {activity.place}')
         print(f'액티비티 : {activity.minutes}')
         print(f'여행 준비 목록 : {activity.materials}')
