@@ -113,15 +113,16 @@ def analyze_image(image_source:str, effort:str, detail:str) -> tuple[str,float,i
         
 # ===========================================
 # 입력 정보 : 입력된 url 체크 
-def validate_image_url(image_url:str) -> str:
-    cleaned_url = image_url.strip()
-    if any(chatactor.isspace() for chatactor in cleaned_url):
-        raise ValueError("URL에 공백이 포함되어 있습니다. URL을 확인하세요.") #
+def validate_web_url(image_url:str) -> str:
+    cleaned_url = image_url.strip()    # 공백제거
+    if any(charactor.isspace() for charactor in cleaned_url): # 공백확인
+        raise ValueError('URL에는 공백을 포함할 수 없습니다.')
 
-    parsed = urlparse(cleaned_url) # urlparse() : url을 파싱하는 함수. url을 구성하는 요소를 분리하여 반환하는 함수  
-    
-    if parsed.scheme not in ('http', 'https') or not parsed.netloc:
-        raise ValueError("http 또는 https로 시작하는 URL주소를 입력하세요.")
+    parsed = urlparse(cleaned_url)  # urlparse : url 파싱하는 함수
+
+    if parsed.scheme not in {'http','https'} or not parsed.netloc:
+        raise ValueError('http,https로 시작하는 URL주소를 입력하세요.')
+
     return cleaned_url
 
 # ==========================================
@@ -143,7 +144,7 @@ def resolve_local_path(raw_path:str) -> Path: # 리턴 타입이 Path
 # file 경로를 입력하세요.
 # 이미지 품질 난이도를 선택하세요
 # 이미지 분석 난이도를 선택하세요 
-
+# 분석결과
 # ============================================
 # 이미지 업로드 
 # 이미지 파일 형식 체크  
@@ -214,53 +215,25 @@ def main() -> None:
         )
         
         # 출력부분 
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        print()
+        print('[ 분석결과 ]')
+        print(result)
+        print('[ 추론수준 ]')
+        print(effort)
+        print('[ 이미지 세부수준 ]')
+        print(detail)
+        print('[ 소요시간 ]')
+        print(f'{elapsed:.2f} 초')
+        print('[ 추론토큰 ]')
+        print(reasoning_tokens)
+
     except Exception as e:
         print(f'에러코드 : {e}')
 
-
-
-
-
-
-
-
-
-
-# 분석 결과 
-
-
-
-
-    
-    
-# ==========================================
-    response = client.responses.parse(  # 구조화된 형태로 받으려면 parse
-        model = 'gpt-5.6',
-        input = build_cashed_input(user_request), # 접두사를 붙여 입력내용전달
-        text_format=LessonPlan,      # LessonPlan안에 Activity 함께 전달
-        max_output_tokens = 1200,
-        prompt_cache_key=CACHE_KEY,  # instructions 
-    )
-
-
+# 현재파일에서 시작하면 처음으로 main() 함수를 바로 시작
+# 실행한 위치의 이름이 __main__이면 main() 실행함
+if __name__=='__main__':
+    main()
 
 
 
