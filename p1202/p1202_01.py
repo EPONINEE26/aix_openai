@@ -84,9 +84,10 @@ def analyze_image(image_source:str, effort:str, detail:str) -> tuple[str,float,i
                 'content': [
                     {'type': 'input_text', 'text': analysis_prompt},
                     {
-                        'type': 'input_image',
-                        'image_url': image_source,
-                        'detail': detail,
+                        'type': 'input_image',  # 지금 보내는 데이터는 이미지입니다"라고 알리는 고정된 글자
+                        #  (따옴표 없음): 코드를 짜는 사람이 각자 원하는 값을 넣는 자리(변수)이므로 따옴표를 뺌
+                        'image_url': image_source, # 실제로 보낼 이미지 데이터(주소 또는 파일)가 들어가는 자리. 
+                        'detail': detail, # 지금부터 이미지 화질 설정값을 알려주겠다"라고 항목 이름을 표시하는 고정된 글자
                     },
                 ]
             }
@@ -181,6 +182,7 @@ def to_data_url(image_path:Path) -> str:
     encoded = base64.b64encode(image_byte).decode('ascii')
 
     # data:image/png;base64,didfaldfiejldfladfadf....이런 식으로 출력
+    # data: 글자, {mime_type} 변수 값, ;base64, 글자, {encoded} 변수 값을 순서대로 이어 붙여 하나의 문자열로 만든 뒤 반환하라는 코드
     return f'data:{mime_type};base64,{encoded}'
 
 # ===============================================
@@ -208,6 +210,7 @@ def main() -> None:
             raise ValueError('입력방식은 url 또는 file 만 가능합니다.')
 
         # 모델 전달 - openai 데이터 전달 / 분석결과,경과시간,사용토큰수
+        # 함수이름 : 변수이름 이기에 따옴표가 없음
         result,elapsed,reasoning_tokens = analyze_image(
             image_source = image_source,
             effort = effort,
