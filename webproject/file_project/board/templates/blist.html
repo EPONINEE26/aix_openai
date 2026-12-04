@@ -16,10 +16,38 @@
         <input type="button" onclick="fbtn()" value="전송">
     </div>
     <div id="txt">[ open ai 글을 등록하면 됨 ]</div>
+<script>
+    function fbtn() {
+        // 파일을 선택했을 때 fileForm을 /board/bopeni/로 제출
+        if ($('#bfile').val() == '') {
+            $('#txt').text('이미지를 첨부하세요.');
+        } else {
+            document.fileForm.submit();
+        }
+    }
+</script>
+{% if result %}
+    <!-- bopeni()가 render()로 넘긴 분석문 -->
+    <input type="hidden" id="analysis-result" value="{{ result }}">
 
-
-
-
-    
+    <script>
+        // 분석 결과가 돌아온 뒤 ajax_data()로 AJAX 요청
+        $.ajax({
+            type: 'POST',
+            url: '/board/ajax_data/',
+            data: {
+                result: $('#analysis-result').val(),
+                csrfmiddlewaretoken: $('input[name="csrfmiddlewaretoken"]').val()
+            },
+            success: function (data) {
+                // 기존 id="txt" 칸에 분석문 표시
+                $('#txt').text(data.result);
+            },
+            error: function () {
+                $('#txt').text('분석 결과를 표시하지 못했습니다.');
+            }
+        });
+    </script>
+{% endif %}    
 </body>
 </html>

@@ -9,7 +9,7 @@ from openai import OpenAI, APIError
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv(BASE_DIR / '.env')
+load_dotenv(BASE_DIR.parent.parent / '.env')  
 api_key=os.getenv('open_ai_key')
 
 def blist(request):
