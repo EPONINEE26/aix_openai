@@ -1,7 +1,0 @@
-{% extends 'base.html' %}
-{% block content %}
-<main><section class="panel"><h1>1:1 문의</h1><p>서비스 이용 중 불편사항이나 관광정보 수정 요청을 등록하세요. 개인정보는 입력하지 마세요.</p>
-{% if saved %}<p class="support-message">문의가 저장되었습니다.</p>{% endif %}
-{% if error %}<p class="support-error">{{error}}</p>{% endif %}
-<form method="post" action="/support/inquiry/">{% csrf_token %}<div class="inquiry-fields"><label>제목<input name="title" maxlength="200" required value="{{title}}"></label><label>문의 내용<textarea name="content" rows="8" maxlength="5000" required>{{content}}</textarea></label></div><button type="submit">문의 등록</button> <a class="btn" href="/support/">고객센터</a></form><p><small>현재 개발용 문의 저장 기능이며 관리자 답변 및 답변 조회 기능은 제공하지 않습니다.</small></p></section></main>
-{% endblock %}

@@ -1,1 +1,0 @@
-{% extends 'base.html' %}{% block content %}<main><section class="panel"><small>{{board.category}}</small><h1>{{board.btitle}}</h1><p>{{board.nickname}} · {{board.bdate|date:'Y-m-d H:i'}}</p><hr><div class="community-content">{{board.bcontent|linebreaksbr}}</div><a class="btn" href="/community/?category={{board.category|urlencode}}">목록</a></section></main>{% endblock %}
