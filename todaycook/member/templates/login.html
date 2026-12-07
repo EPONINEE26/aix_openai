@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>로그인</h2>
+
+<form action="/member/login/" method="post">
+
+    {% csrf_token %}
+
+    <p>아이디</p>
+    <input type="text" name="id" required>
+
+    <p>비밀번호</p>
+    <input type="password" name="pw" required>
+
+    <button type="submit">로그인</button>
+
+    <a href="/member/membership1/">회원가입</a>
+    <a href="/">메인페이지</a>
+
+</form>
+
+<!-- 로그인 성공 -->
+{% if temp == 1 %}
+
+    <script>
+        alert('로그인되었습니다.');
+        location.href='/';
+    </script>
+
+<!-- 로그인 실패 -->
+{% elif temp == 0 %}
+
+    <script>
+        alert('아이디 또는 비밀번호를 확인하세요.');
+    </script>
+
+<!-- 로그아웃 -->
+{% elif temp == 2 %}
+
+    <script>
+        alert('로그아웃되었습니다.');
+        location.href='/';
+    </script>
+
+{% endif %}
+
+{% endblock %}

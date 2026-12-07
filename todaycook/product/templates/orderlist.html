@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>주문내역 및 배송조회</h2>
+
+<table border="1" width="100%">
+
+    <tr>
+        <th>주문번호</th>
+        <th>상품명</th>
+        <th>수량</th>
+        <th>주문금액</th>
+        <th>주문일</th>
+        <th>배송지</th>
+        <th>배송상태</th>
+    </tr>
+
+    {% for order in list %}
+
+    <tr>
+        <td>{{order.ono}}</td>
+        <td>{{order.product.pname}}</td>
+        <td>{{order.amount}}개</td>
+        <td>{{order.total}}원</td>
+        <td>{{order.odate}}</td>
+        <td>{{order.address}}</td>
+        <td>{{order.status}}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">주문내역이 없습니다.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<a href="/member/mypage/">마이페이지</a>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/css/base.css">
+
+    <title>Solo Cooking Recommendations, Today's Dish</title>
+
+    {% block head %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+            <a href="/">Solo Cooking Recommendations, Today's Dish</a>
+        </h1>
+
+        <div class="member-menu">
+
+            {% if request.session.session_id %}
+
+                {{request.session.session_nickname}}님
+
+                <a href="/member/mypage/">마이페이지</a>
+                <a href="/member/logout/">로그아웃</a>
+
+            {% else %}
+
+                <a href="/member/login/">로그인</a>
+                <a href="/member/membership1/">회원가입</a>
+
+            {% endif %}
+
+        </div>
+
+        <nav>
+
+            <a href="/">홈</a>
+            <a href="/recipe/recommend/">요리추천</a>
+            <a href="/product/food/">식재료</a>
+            <a href="/product/meal/">밀키트</a>
+            <a href="/board/blist/">사용후기</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+
+        오늘의 요리
+
+    </footer>
+
+</body>
+
+</html>

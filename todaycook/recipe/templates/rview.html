@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{recipe.rname}}</h2>
+
+{% if recipe.rfile %}
+    <img src="{{recipe.rfile.url}}" width="400">
+{% endif %}
+
+<p>조리시간 : {{recipe.rtime}}분</p>
+<p>난이도 : {{recipe.rlevel}}</p>
+<p>조리 인분 : {{recipe.serving}}인분</p>
+
+<section>
+
+    <h3>필요한 식재료</h3>
+
+    {% for item in items %}
+
+        <p>
+            {{item.food}}
+            {{item.amount}}
+            {{item.unit}}
+        </p>
+
+    {% endfor %}
+
+</section>
+
+<section>
+
+    <h3>전체 조리 방법</h3>
+
+    <p>{{recipe.rcontent|linebreaksbr}}</p>
+
+</section>
+
+<p>레시피 출처 : {{recipe.rsource}}</p>
+<p>등록일 : {{recipe.rdate}}</p>
+
+<a href="/product/food/">식재료 구매</a>
+
+<a href="/product/meal/">밀키트 구매</a>
+
+<a href="/recipe/recommend/">다시 추천받기</a>
+
+{% endblock %}

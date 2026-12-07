@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>장바구니</h2>
+
+<table border="1" width="100%">
+
+    <tr>
+        <th>상품 이미지</th>
+        <th>상품명</th>
+        <th>가격</th>
+        <th>수량</th>
+        <th>등록일</th>
+        <th>구매</th>
+    </tr>
+
+    {% for cart in list %}
+
+    <tr>
+
+        <td>
+            {% if cart.product.pfile %}
+                <img src="{{cart.product.pfile.url}}" width="100">
+            {% endif %}
+        </td>
+
+        <td>{{cart.product.pname}}</td>
+        <td>{{cart.product.pprice}}원</td>
+        <td>{{cart.amount}}개</td>
+        <td>{{cart.cdate}}</td>
+
+        <td>
+            <a href="/product/order/{{cart.product.pno}}/">
+                구매하기
+            </a>
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="6">장바구니가 비어 있습니다.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<a href="/product/food/">식재료 구매</a>
+<a href="/product/meal/">밀키트 구매</a>
+
+{% endblock %}

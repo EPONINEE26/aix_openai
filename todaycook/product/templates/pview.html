@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{product.pname}}</h2>
+
+{% if product.pfile %}
+    <img src="{{product.pfile.url}}" width="400">
+{% endif %}
+
+<p>상품명 : {{product.pname}}</p>
+<p>판매가격 : {{product.pprice}}원</p>
+<p>재고 : {{product.pstock}}개</p>
+<p>등록일 : {{product.pdate}}</p>
+
+<p>{{product.pcontent}}</p>
+
+<form action="/product/cartWrite/{{product.pno}}/" method="post">
+
+    {% csrf_token %}
+
+    <p>구매 수량</p>
+
+    <input type="number" name="amount" value="1" min="1" required>
+
+    <button type="submit">장바구니</button>
+
+</form>
+
+<a href="/product/order/{{product.pno}}/">구매하기</a>
+
+<a href="/product/food/">식재료 목록</a>
+<a href="/product/meal/">밀키트 목록</a>
+
+{% endblock %}

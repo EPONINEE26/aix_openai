@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>마이페이지</h2>
+
+<!-- 회원정보 -->
+<section>
+
+    <h3>회원정보</h3>
+
+    <p>아이디 : {{member.id}}</p>
+    <p>닉네임 : {{member.nickname}}</p>
+    <p>가입일 : {{member.mdate}}</p>
+
+</section>
+
+<!-- 장바구니 -->
+<section>
+
+    <h3>장바구니</h3>
+
+    <a href="/product/cart/">장바구니 확인</a>
+
+</section>
+
+<!-- 주문내역 -->
+<section>
+
+    <h3>주문내역 및 배송조회</h3>
+
+    <a href="/product/orderlist/">주문내역 확인</a>
+
+</section>
+
+<!-- 사용후기 -->
+<section>
+
+    <h3>사용후기</h3>
+
+    <a href="/board/blist/">사용후기 확인</a>
+
+</section>
+
+<a href="/member/logout/">로그아웃</a>
+<a href="/">메인페이지</a>
+
+{% endblock %}

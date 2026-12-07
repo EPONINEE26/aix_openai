@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>상품 주문</h2>
+
+{% if product.pfile %}
+    <img src="{{product.pfile.url}}" width="200">
+{% endif %}
+
+<p>상품명 : {{product.pname}}</p>
+<p>판매가격 : {{product.pprice}}원</p>
+<p>구매 가능 수량 : {{product.pstock}}개</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <p>구매 수량</p>
+
+    <input type="number" name="amount" value="1" min="1" required>
+
+    <p>배송지</p>
+
+    <input type="text" name="address" required>
+
+    <button type="submit">주문하기</button>
+
+    <a href="/product/cart/">취소</a>
+
+</form>
+
+{% if temp == 0 %}
+
+    <script>
+        alert('구매 수량과 배송지를 확인하세요.');
+    </script>
+
+{% endif %}
+
+{% endblock %}

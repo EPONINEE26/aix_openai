@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>사용후기 작성</h2>
+
+<form action="/board/bwrite/" method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <p>제목</p>
+
+    <input type="text" name="btitle" required>
+
+    <p>내용</p>
+
+    <textarea name="bcontent" rows="10" cols="60" required></textarea>
+
+    <p>사진 첨부</p>
+
+    <input type="file" name="bfile">
+
+    <p>
+
+        <button type="submit">등록</button>
+
+        <a href="/board/blist/">취소</a>
+
+    </p>
+
+</form>
+
+{% endblock %}

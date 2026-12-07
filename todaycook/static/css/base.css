@@ -1,0 +1,51 @@
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .member-menu {
+            text-align: right;
+        }
+
+        nav {
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            margin: 20px;
+        }
+
+        main {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        section {
+            padding: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #ddd;
+        }

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{board.btitle}}</h2>
+
+<p>작성자 : {{board.member.nickname}}</p>
+
+<p>작성일 : {{board.bdate}}</p>
+
+<p>조회수 : {{board.bhit}}</p>
+
+{% if board.bfile %}
+
+    <img src="{{board.bfile.url}}" width="400">
+
+{% endif %}
+
+<p>{{board.bcontent|linebreaksbr}}</p>
+
+{% if request.session.session_id == board.member.id %}
+
+    <a href="/board/bupdate/{{board.bno}}/">수정</a>
+
+    <form action="/board/bdelete/{{board.bno}}/" method="post">
+
+        {% csrf_token %}
+
+        <button type="submit">삭제</button>
+
+    </form>
+
+{% endif %}
+
+<a href="/board/blist/">목록</a>
+
+{% endblock %}

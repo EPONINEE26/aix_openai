@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>밀키트 구매</h2>
+
+{% for product in list %}
+
+<section>
+
+    <a href="/product/pview/{{product.pno}}/">
+
+        {% if product.pfile %}
+
+            <img src="{{product.pfile.url}}" width="250">
+
+        {% endif %}
+
+        <h3>{{product.pname}}</h3>
+
+        <p>판매가격 : {{product.pprice}}원</p>
+
+        <p>남은 수량 : {{product.pstock}}개</p>
+
+    </a>
+
+</section>
+
+{% empty %}
+
+<p>등록된 밀키트가 없습니다.</p>
+
+{% endfor %}
+
+{% endblock %}

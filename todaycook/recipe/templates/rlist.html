@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>오늘의 추천 요리</h2>
+
+{% for recipe in list %}
+
+<section>
+
+    <h3>{{recipe.rname}}</h3>
+
+    {% if recipe.rfile %}
+        <img src="{{recipe.rfile.url}}" width="300">
+    {% endif %}
+
+    <p>조리시간 : {{recipe.rtime}}분</p>
+    <p>난이도 : {{recipe.rlevel}}</p>
+    <p>조리 인분 : {{recipe.serving}}인분</p>
+
+    <a href="/recipe/rview/{{recipe.rno}}/">
+        전체 조리 방법 보기
+    </a>
+
+    <a href="/product/food/">식재료 구매</a>
+
+    <a href="/product/meal/">밀키트 구매</a>
+
+</section>
+
+{% empty %}
+
+<p>일치하는 레시피가 없습니다.</p>
+
+{% endfor %}
+
+<a href="/recipe/recommend/">다시 추천받기</a>
+
+{% endblock %}

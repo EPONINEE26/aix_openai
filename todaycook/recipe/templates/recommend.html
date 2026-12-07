@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>오늘의 요리 추천</h2>
+
+<section>
+
+    <h3>냉장고 이미지 등록</h3>
+
+    <p>냉장고 야채칸 사진을 등록하세요.</p>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input type="file" name="image" required>
+
+        <button type="submit">이미지 분석</button>
+
+    </form>
+
+    {% if error %}
+        <p>{{error}}</p>
+    {% endif %}
+
+</section>
+
+<section>
+
+    <h3>보유 식재료 확인</h3>
+
+    <form action="/recipe/rlist/" method="post">
+
+        {% csrf_token %}
+
+        <textarea name="food" required>{{result}}</textarea>
+
+        <p>입력 예시 : 감자, 양파, 계란</p>
+
+        <button type="submit">요리 추천받기</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

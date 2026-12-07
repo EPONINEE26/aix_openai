@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- 요리추천 영역 -->
+<section>
+
+    <h2>냉장고 속 식재료로 만드는 오늘의 요리</h2>
+
+    <p>냉장고 야채칸 사진을 등록하세요.</p>
+    <p>보유한 식재료를 분석하여 두 가지 요리를 추천합니다.</p>
+
+    <a href="/recipe/recommend/">요리 추천받기</a>
+
+</section>
+
+<!-- 식재료 구매 영역 -->
+<section>
+
+    <h2>식재료 구매</h2>
+
+    <p>추천 요리에 필요한 식재료 확인 및 구매</p>
+
+    <a href="/product/food/">식재료 보러가기</a>
+
+</section>
+
+<!-- 밀키트 구매 영역 -->
+<section>
+
+    <h2>밀키트 구매</h2>
+
+    <p>혼자서도 간편하게 준비하는 한 끼 식사</p>
+
+    {% for image in images %}
+
+        <img src="/static/{{image}}" width="200">
+
+    {% endfor %}
+
+    <p>
+        <a href="/product/meal/">밀키트 보러가기</a>
+    </p>
+
+</section>
+
+<!-- 사용후기 영역 -->
+<section>
+
+    <h2>사용후기</h2>
+
+    <p>요리 추천 및 식재료, 밀키트 구매 이용후기</p>
+
+    <a href="/board/blist/">사용후기 보러가기</a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>사용후기 수정</h2>
+
+<form action="/board/bupdate/{{board.bno}}/" method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <p>제목</p>
+
+    <input type="text" name="btitle" value="{{board.btitle}}" required>
+
+    <p>내용</p>
+
+    <textarea name="bcontent" rows="10" cols="60" required>{{board.bcontent}}</textarea>
+
+    {% if board.bfile %}
+
+        <img src="{{board.bfile.url}}" width="200">
+
+    {% endif %}
+
+    <p>사진 변경</p>
+
+    <input type="file" name="bfile">
+
+    <p>
+
+        <button type="submit">저장</button>
+
+        <a href="/board/blist/">취소</a>
+
+    </p>
+
+</form>
+
+{% endblock %}
