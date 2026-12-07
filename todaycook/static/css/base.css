@@ -1,51 +1,404 @@
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-        }
+/* 전체 페이지 기본 설정 */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #faf9f6;
+    color: #333;
+}
 
-        header {
-            padding: 25px;
-            border-bottom: 1px solid #ddd;
-        }
 
-        h1 {
-            text-align: center;
-        }
+/* 상단 영역 */
+header {
+    background-color: white;
+    padding: 20px 5%;
+    border-bottom: 1px solid #ddd;
+}
 
-        a {
-            color: #333;
-            text-decoration: none;
-        }
 
-        a:hover {
-            text-decoration: underline;
-        }
+/* 로그인, 회원가입, 관리자 메뉴 */
+.member-menu {
+    text-align: right;
+    padding: 10px 0;
+}
 
-        .member-menu {
-            text-align: right;
-        }
+.member-menu a {
+    margin-left: 15px;
+    font-size: 14px;
+}
 
-        nav {
-            text-align: center;
-            padding: 20px;
-        }
 
-        nav a {
-            margin: 20px;
-        }
+/* 사이트 대표 제목 */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin: 25px 0;
+}
 
-        main {
-            width: 90%;
-            margin: 30px auto;
-        }
 
-        section {
-            padding: 30px;
-            border-bottom: 1px solid #ddd;
-        }
+/* 전체 링크 기본 설정 */
+a {
+    color: #333;
+    text-decoration: none;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #ddd;
-        }
+
+/* 마우스를 올렸을 때 글자색 변경 */
+a:hover {
+    color: #64865b;
+}
+
+
+/* 상단 메인 메뉴 */
+nav {
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* 상단 메뉴 글자 설정 */
+nav a {
+    margin: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* 본문 전체 영역 */
+main {
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+
+/* 본문 공통 영역 */
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+}
+
+
+/* 본문 제목 */
+section h2 {
+    color: #365b42;
+    font-size: 26px;
+}
+
+
+/* 본문 설명 */
+p {
+    line-height: 1.8;
+}
+
+
+/* 메인페이지 대표 영역 */
+.main-banner {
+    background-color: #e9efe4;
+    text-align: center;
+    padding: 50px;
+}
+
+
+/* 메인페이지 대표 이미지 */
+.main-banner img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* 메인페이지 추천 요리 목록 */
+.recipe-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+/* 개별 추천 요리 영역 */
+.recipe-card {
+    width: 30%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+
+/* 추천 요리 이미지 */
+.recipe-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+
+/* 메인페이지 요리추천 안내 */
+.recommend {
+    background-color: #edf3e9;
+}
+
+
+/* 식재료, 밀키트, 사용후기 안내 */
+.service-list {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* 개별 서비스 영역 */
+.service-list section {
+    flex: 1;
+    text-align: center;
+}
+
+
+/* 요리추천 및 밀키트 대표 영역 */
+.recipe-banner {
+    background-color: #e9efe4;
+    text-align: center;
+    padding: 50px;
+}
+
+
+/* 냉장고 예시 사진 전체 영역 */
+.fridge-image {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+
+/* 냉장고 예시 사진 크기 */
+.fridge-image img {
+    width: 350px;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+
+/* 요리추천 입력 양식 */
+.recommend-form {
+    text-align: center;
+    background-color: #f5f7f2;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+
+/* 냉장고 사진 등록 입력창 */
+.recommend-form input {
+    padding: 15px;
+    margin: 15px;
+}
+
+
+/* 보유 식재료 입력창 */
+.recommend-form textarea {
+    display: block;
+    width: 85%;
+    height: 100px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+
+/* 공통 버튼 디자인 */
+button {
+    background-color: #52765a;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+/* 버튼 마우스 반응 */
+button:hover {
+    background-color: #365b42;
+}
+
+
+/* 요리추천 이용 방법 전체 영역 */
+.recommend-guide {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* 요리추천 이용 방법 개별 영역 */
+.recommend-guide div {
+    flex: 1;
+    background-color: #f5f7f2;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+
+/* 요리추천 이용 단계 제목 */
+.recommend-guide h3 {
+    color: #365b42;
+}
+
+
+/* 본문 링크 버튼 */
+section a {
+    display: inline-block;
+    background-color: #52765a;
+    color: white;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 6px;
+}
+
+
+/* 본문 링크 버튼 마우스 반응 */
+section a:hover {
+    background-color: #365b42;
+    color: white;
+}
+
+
+/* 밀키트 사진 및 상품 전체 목록 */
+.meal-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+
+/* 개별 밀키트 사진 및 상품 영역 */
+.meal-card {
+    width: 30%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+
+/* 밀키트 사진 전체 출력 */
+.meal-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+
+/* 밀키트 상품명 */
+.meal-card h3 {
+    font-size: 20px;
+    color: #365b42;
+}
+
+
+/* 밀키트 가격 및 재고 정보 */
+.meal-card p {
+    font-size: 16px;
+}
+
+
+/* 식재료 상품 전체 목록 */
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+
+/* 개별 식재료 상품 영역 */
+.product-card {
+    width: 30%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+
+/* 식재료 상품 사진 */
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+
+/* 식재료 상품명 */
+.product-card h3 {
+    color: #365b42;
+    font-size: 20px;
+}
+
+
+/* 게시판 및 주문내역 표 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+
+/* 표 제목 */
+th {
+    background-color: #e9efe4;
+    color: #365b42;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* 표 내용 */
+td {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* 공통 입력창 */
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+
+/* 공통 내용 입력창 */
+textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+
+/* 하단 영역 */
+footer {
+    background-color: #365b42;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}

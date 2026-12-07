@@ -1,39 +1,117 @@
 {% extends 'base.html' %}
-
 {% block content %}
 
-<h2>오늘의 추천 요리</h2>
+<section class="recipe-banner">
+    <h2>오늘의 추천 요리</h2>
+    <p>냉장고 속 식재료를 활용한 맞춤 요리</p>
+</section>
 
-{% for recipe in list %}
+<!-- 이미지 분석 결과 -->
+<section>
+    <h2>냉장고 속 식재료</h2>
+    <p>{{food}}</p>
+</section>
+
+<!-- 추천 요리 출력 -->
+{% for item in list %}
 
 <section>
 
-    <h3>{{recipe.rname}}</h3>
+    <!-- 요리명 -->
+    <h2>{{item.recipe.title}}</h2>
 
-    {% if recipe.rfile %}
-        <img src="{{recipe.rfile.url}}" width="300">
+    <!-- 완성 요리 이미지 -->
+    {% if item.recipe.cover_image %}
+        <img src="{{item.recipe.cover_image}}"
+             alt="{{item.recipe.title}}"
+             width="400">
     {% endif %}
 
-    <p>조리시간 : {{recipe.rtime}}분</p>
-    <p>난이도 : {{recipe.rlevel}}</p>
-    <p>조리 인분 : {{recipe.serving}}인분</p>
+    <!-- 요리 기본정보 -->
+    <p>{{item.recipe.summary}}</p>
+    <p>요리 분류 : {{item.recipe.subtitle}}</p>
+    <p>조리시간 : {{item.scale.cook_time_min}}분</p>
+    <p>조리 인분 : {{item.scale.serving_count}}인분</p>
 
-    <a href="/recipe/rview/{{recipe.rno}}/">
-        전체 조리 방법 보기
+    <!-- 보유 식재료 -->
+    <h3>냉장고 속 보유 식재료</h3>
+
+    {% for name in item.matched %}
+        <p>{{name}}</p>
+    {% endfor %}
+
+    <!-- 추가 구매 식재료 -->
+    <h3>추가로 필요한 식재료</h3>
+
+    {% for name in item.missing %}
+        <p>{{name}}</p>
+    {% empty %}
+        <p>등록된 재료 목록 기준 추가 재료 없음</p>
+    {% endfor %}
+
+    <!-- 전체 식재료 정보 -->
+    <h3>요리 재료 및 수량</h3>
+
+    <table>
+        <tr>
+            <th>분류</th>
+            <th>식재료</th>
+            <th>수량</th>
+            <th>단위</th>
+        </tr>
+
+        {% for ingredient in item.scale.ingredients %}
+        <tr>
+            <td>{{ingredient.group}}</td>
+            <td>{{ingredient.name}}</td>
+            <td>{{ingredient.amount}}</td>
+            <td>{{ingredient.unit}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- 전체 조리방법 출력 -->
+    <h3>전체 조리방법</h3>
+
+    {% for step in item.scale.steps %}
+
+        <h4>조리 순서 {{step.step_no}}</h4>
+
+        {% if step.image %}
+            <img src="{{step.image}}"
+                 alt="조리 과정"
+                 width="300">
+        {% endif %}
+
+        <p>{{step.body|linebreaksbr}}</p>
+
+    {% endfor %}
+
+    <!-- 레시피 출처 -->
+    <p>출처 : 한국산림복지진흥원 산림치유음식</p>
+
+    <a href="{{item.recipe.url}}">
+        원본 레시피 보기
     </a>
 
+    <!-- 구매 페이지 연결 -->
     <a href="/product/food/">식재료 구매</a>
-
     <a href="/product/meal/">밀키트 구매</a>
 
 </section>
 
 {% empty %}
 
-<p>일치하는 레시피가 없습니다.</p>
+<section>
+    <h2>일치하는 레시피가 없습니다.</h2>
+    <p>다른 식재료를 등록해주세요.</p>
+</section>
 
 {% endfor %}
 
-<a href="/recipe/recommend/">다시 추천받기</a>
+<section>
+    <a href="/recipe/recommend/">다시 추천받기</a>
+    <a href="/">메인페이지</a>
+</section>
 
 {% endblock %}

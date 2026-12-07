@@ -61,14 +61,7 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
 
-        'DIRS': [
-            BASE_DIR / 'home' / 'templates',
-            BASE_DIR / 'board' / 'templates',
-            BASE_DIR / 'member' / 'templates',
-            BASE_DIR / 'product' / 'templates',
-            BASE_DIR / 'recipe' / 'templates',
-        ],
-
+        'DIRS': [BASE_DIR / 'home' / 'templates'],
         'APP_DIRS': True,
 
         'OPTIONS': {
@@ -80,7 +73,6 @@ TEMPLATES = [
         },
     },
 ]
-
 WSGI_APPLICATION = 'todaycook.wsgi.application'
 
 
@@ -137,6 +129,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
+    os.path.join(BASE_DIR,'static'),
     'C:/workspace/openai/aix_openai/p1207/data',
 ]
 
@@ -145,7 +138,6 @@ STATICFILES_DIRS = [
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-
 
 
 # Default primary key field type

@@ -2,57 +2,107 @@
 
 {% block content %}
 
-<!-- 요리추천 영역 -->
-<section>
+<!-- 대표 요리 영역 -->
+<section class="main-banner">
 
-    <h2>냉장고 속 식재료로 만드는 오늘의 요리</h2>
+    <h2>오늘은 무엇을 먹을까요?</h2>
 
-    <p>냉장고 야채칸 사진을 등록하세요.</p>
-    <p>보유한 식재료를 분석하여 두 가지 요리를 추천합니다.</p>
+    <p>혼자서도 맛있고 건강하게 즐기는 한 끼</p>
 
     <a href="/recipe/recommend/">요리 추천받기</a>
 
 </section>
 
-<!-- 식재료 구매 영역 -->
+<!-- 추천 요리 영역 -->
 <section>
 
-    <h2>식재료 구매</h2>
+    <h2>오늘의 추천 요리</h2>
 
-    <p>추천 요리에 필요한 식재료 확인 및 구매</p>
+    <p>일상에서 간편하게 만드는 맛있는 집밥</p>
 
-    <a href="/product/food/">식재료 보러가기</a>
+    <div class="recipe-list">
+
+        {% for recipe in recipes %}
+
+            <div class="recipe-card">
+
+                {% if recipe.rfile %}
+
+                    <img src="{{recipe.rfile.url}}" alt="{{recipe.rname}}">
+
+                {% endif %}
+
+                <h3>{{recipe.rname}}</h3>
+
+                <p>조리시간 : {{recipe.rtime}}분</p>
+
+                <p>난이도 : {{recipe.rlevel}}</p>
+
+                <a href="/recipe/rview/{{recipe.rno}}/">
+                    레시피 보기
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>등록된 요리가 없습니다.</p>
+
+        {% endfor %}
+
+    </div>
 
 </section>
 
-<!-- 밀키트 구매 영역 -->
-<section>
+<!-- 냉장고 이미지 분석 영역 -->
+<section class="recommend">
 
-    <h2>밀키트 구매</h2>
+    <h2>냉장고 속 재료로 만드는 오늘의 요리</h2>
 
-    <p>혼자서도 간편하게 준비하는 한 끼 식사</p>
+    <p>냉장고 야채칸 사진을 등록하세요.</p>
 
-    {% for image in images %}
+    <p>보유한 식재료를 분석하여 두 가지 요리를 추천합니다.</p>
 
-        <img src="/static/{{image}}" width="200">
+    <a href="/recipe/recommend/">사진 등록 및 요리추천</a>
 
-    {% endfor %}
+</section>
 
-    <p>
+<!-- 구매 및 후기 영역 -->
+<div class="service-list">
+
+    <!-- 식재료 구매 -->
+    <section>
+
+        <h2>식재료 구매</h2>
+
+        <p>요리에 필요한 신선한 식재료</p>
+
+        <a href="/product/food/">식재료 보러가기</a>
+
+    </section>
+
+    <!-- 밀키트 구매 -->
+    <section>
+
+        <h2>밀키트 구매</h2>
+
+        <p>간편하게 준비하는 한 끼 식사</p>
+
         <a href="/product/meal/">밀키트 보러가기</a>
-    </p>
 
-</section>
+    </section>
 
-<!-- 사용후기 영역 -->
-<section>
+    <!-- 사용후기 -->
+    <section>
 
-    <h2>사용후기</h2>
+        <h2>사용후기</h2>
 
-    <p>요리 추천 및 식재료, 밀키트 구매 이용후기</p>
+        <p>다른 이용자의 요리 경험과 이용후기</p>
 
-    <a href="/board/blist/">사용후기 보러가기</a>
+        <a href="/board/blist/">사용후기 보러가기</a>
 
-</section>
+    </section>
+
+</div>
 
 {% endblock %}

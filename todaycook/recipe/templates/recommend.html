@@ -2,45 +2,141 @@
 
 {% block content %}
 
-<h2>오늘의 요리 추천</h2>
+<!-- 요리추천 대표 영역 -->
+<section class="recipe-banner">
 
+    <h2>냉장고 속 재료로 만드는 오늘의 요리</h2>
+
+    <p>냉장고에 있는 식재료로 맛있는 한 끼를 준비하세요.</p>
+
+    <p>냉장고 야채칸 사진을 등록하면 보유한 식재료에 맞는 요리 추천</p>
+
+</section>
+
+
+<!-- 냉장고 사진 등록 영역 -->
 <section>
 
-    <h3>냉장고 이미지 등록</h3>
+    <h2>냉장고 사진 등록</h2>
 
-    <p>냉장고 야채칸 사진을 등록하세요.</p>
+    <p>아래 예시처럼 식재료가 잘 보이도록 촬영하세요.</p>
 
-    <form method="post" enctype="multipart/form-data">
+    <!-- 냉장고 예시 사진 2장 출력 -->
+    <div class="fridge-image">
+
+        <img src="/static/fridge_1.jpg" alt="냉장고 사진1">
+
+        <img src="/static/fridge_2.jpg" alt="냉장고 사진2">
+
+    </div>
+
+    <!-- 이미지 등록 양식 -->
+    <form action="/recipe/recommend/"
+          method="post"
+          enctype="multipart/form-data"
+          class="recommend-form">
 
         {% csrf_token %}
 
-        <input type="file" name="image" required>
+        <h3>냉장고 사진 선택</h3>
+
+        <input type="file"
+               name="image"
+               accept="image/*"
+               required>
 
         <button type="submit">이미지 분석</button>
 
     </form>
 
+    <!-- 이미지 분석 오류 출력 -->
     {% if error %}
+
         <p>{{error}}</p>
+
     {% endif %}
 
 </section>
 
+
+<!-- 보유 식재료 확인 및 입력 영역 -->
 <section>
 
-    <h3>보유 식재료 확인</h3>
+    <h2>보유 식재료 확인</h2>
 
-    <form action="/recipe/rlist/" method="post">
+    <p>분석된 식재료를 확인하거나 직접 입력하세요.</p>
+
+    <form action="/recipe/rlist/"
+          method="post"
+          class="recommend-form">
 
         {% csrf_token %}
 
-        <textarea name="food" required>{{result}}</textarea>
+        <textarea name="food"
+                  placeholder="예: 감자, 양파, 계란, 당근"
+                  required>{{result}}</textarea>
 
-        <p>입력 예시 : 감자, 양파, 계란</p>
-
-        <button type="submit">요리 추천받기</button>
+        <button type="submit">요리 2가지 추천받기</button>
 
     </form>
+
+</section>
+
+
+<!-- 요리추천 이용 방법 -->
+<section>
+
+    <h2>요리추천 이용 방법</h2>
+
+    <div class="recommend-guide">
+
+        <div>
+
+            <h3>STEP 01</h3>
+
+            <p>냉장고 사진 촬영 및 등록</p>
+
+        </div>
+
+        <div>
+
+            <h3>STEP 02</h3>
+
+            <p>보유 식재료 분석 및 확인</p>
+
+        </div>
+
+        <div>
+
+            <h3>STEP 03</h3>
+
+            <p>맞춤 요리 2가지 추천</p>
+
+        </div>
+
+        <div>
+
+            <h3>STEP 04</h3>
+
+            <p>필요한 식재료 및 전체 조리방법 확인</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 식재료 및 밀키트 구매 연결 -->
+<section>
+
+    <h2>부족한 식재료가 있나요?</h2>
+
+    <p>요리에 필요한 식재료와 간편한 밀키트를 확인하세요.</p>
+
+    <a href="/product/food/">식재료 구매</a>
+
+    <a href="/product/meal/">밀키트 구매</a>
 
 </section>
 

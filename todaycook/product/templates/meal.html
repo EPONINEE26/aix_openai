@@ -2,34 +2,76 @@
 
 {% block content %}
 
-<h2>밀키트 구매</h2>
+<!-- 밀키트 대표 영역 -->
+<section class="recipe-banner">
 
-{% for product in list %}
+    <h2>간편하고 맛있는 오늘의 밀키트</h2>
 
-<section>
-
-    <a href="/product/pview/{{product.pno}}/">
-
-        {% if product.pfile %}
-
-            <img src="{{product.pfile.url}}" width="250">
-
-        {% endif %}
-
-        <h3>{{product.pname}}</h3>
-
-        <p>판매가격 : {{product.pprice}}원</p>
-
-        <p>남은 수량 : {{product.pstock}}개</p>
-
-    </a>
+    <p>혼자서도 간편하게 준비하는 맛있는 한 끼</p>
 
 </section>
 
-{% empty %}
 
-<p>등록된 밀키트가 없습니다.</p>
+<!-- 기존 밀키트 사진 출력 -->
+<section>
 
-{% endfor %}
+    <h2>추천 밀키트</h2>
+
+    <div class="meal-list">
+
+        {% for image in images %}
+
+            <div class="meal-card">
+
+                <img src="/static/{{image}}" alt="밀키트">
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- 밀키트 상품 구매 영역 -->
+<section>
+
+    <h2>밀키트 상품 목록</h2>
+
+    <div class="meal-list">
+
+        {% for product in list %}
+
+            <div class="meal-card">
+
+                {% if product.pfile %}
+
+                    <img src="{{product.pfile.url}}"
+                         alt="{{product.pname}}">
+
+                {% endif %}
+
+                <h3>{{product.pname}}</h3>
+
+                <p>판매가격 : {{product.pprice}}원</p>
+
+                <p>재고수량 : {{product.pstock}}개</p>
+
+                <a href="/product/pview/{{product.pno}}/">
+                    상품 상세보기
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>판매 등록된 밀키트가 없습니다.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

@@ -1,24 +1,12 @@
 from django.shortcuts import render
-import os
+from recipe.models import Recipe
 
 
-# 메인페이지 연결
+# 메인페이지 연결 및 추천 요리 조회
 def index(request):
 
-    # 이미지 저장 경로
-    path = 'C:/workspace/openai/aix_openai/p1207/data'
+    recipes = Recipe.objects.all()[:6]
 
-    # 이미지 목록
-    images = []
-
-    # 이미지 파일 확인
-    for file in os.listdir(path):
-
-        if file.lower().endswith(('.png','.jpg','.jpeg')):
-
-            images.append(file)
-
-    # 이미지 목록 전달
-    context = {'images':images}
+    context = {'recipes':recipes}
 
     return render(request,'index.html',context)

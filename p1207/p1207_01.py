@@ -5,6 +5,9 @@ import pandas as pd
 df = pd.read_json('C:/workspace/openai/aix_openai/p1207/data/recipe.json')
 print(df.head(2))
 
+# 컬럼명 확인
+print(df.columns)
+
 # CSV 파일 저장
 df.to_csv('C:/workspace/openai/aix_openai/p1207/data/recipe.csv',encoding='utf-8-sig')
 print('완료')
