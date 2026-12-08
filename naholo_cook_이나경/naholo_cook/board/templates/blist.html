@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>추천요리 리스트</title>
+</head>
+<body>
+    <h1>추천요리 리스트</h1>
+    <!-- 의미: list에 저장된 요리 정보를 하나씩 가져오기 / 이유: 추천 요리 전체 출력 -->
+    {% for board in list %}
+    <!-- 의미: listFrm이라는 이름의 form에서 POST 방식으로 데이터 전송 / 이유: 선택한 추천 요리 번호를 blist 함수에 전달 -->
+    <form action="/board/blist/" method="post" name="listFrm">
+    {% csrf_token %} 
+    <!-- 의미: 요리 번호를 화면에 표시하지 않는 입력값으로 지정 / 이유: 선택한 요리의 고유 번호를 views.py에 전달 -->
+    <input type="hidden" name="bno" value="{{board.bno}}"> 
+    <button type="button">
+        <img src="{{board.bfile}}" width="200">
+    </button>
+    </form>
+    <!-- 의미: DB에 저장된 btitle 값 출력 / 이유: 추천 요리 제목 확인 -->
+    <h2>{{board.btitle}}</h2>
+    <o>재료 일치율 : {{board.bmatch}}</o>
+    <o>조리 시간 : {{board.btime}}</o>
+    <o>칼로리 : {{board.bkcal}}</o>
+    <o>저장 날짜 : {{board.bdate}}</o>
+    <!-- 의미: list에 출력할 데이터가 없는 경우 처리 / 이유: 저장된 추천 요리가 없는 상태 안내 -->
+    {% empty %}
+
+        <!-- 의미: 저장된 추천 요리가 없다는 문구 출력 / 이유: 사용자에게 현재 저장 상태 전달 -->
+        <p>저장된 추천 요리가 없습니다.</p>
+
+    <!-- 의미: for 반복문 종료 / 이유: 추천 요리 목록의 반복 출력 범위 지정 -->
+    {% endfor %}
+    </form>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>추천요리 게시판</title>
+</head>
+<body>
+    <!-- 의미: 선택한 요리의 btitle 값 출력 / 이유: 추천 요리 제목 확인 -->
+    <h1>{{board.btitle}}</h1>
+
+    <!-- 의미: 선택한 요리의 사진 주소로 이미지 출력 / 이유: 추천 요리의 완성된 모습 확인 -->
+    <img src="{{board.bfile}}" width="400">
+
+    <!-- 의미: 선택한 요리의 bcontent 값 출력 / 이유: 추천 요리 상세 설명 확인 -->
+    <p>{{board.bcontent}}</p>
+
+    <!-- 의미: 선택한 요리의 bmatch 값 출력 / 이유: 식재료 일치율 확인 -->
+    <p>재료 일치율 : {{board.bmatch}}%</p>
+
+    <!-- 의미: 선택한 요리의 btime 값 출력 / 이유: 조리 소요 시간 확인 -->
+    <p>조리 시간 : {{board.btime}}분</p>
+
+    <!-- 의미: 선택한 요리의 bkcal 값 출력 / 이유: 추천 요리 칼로리 확인 -->
+    <p>칼로리 : {{board.bkcal}}kcal</p>
+
+    <!-- 의미: 보유 식재료 영역 제목 출력 / 이유: 현재 보유한 식재료 정보 구분 -->
+    <h2>있는 재료</h2>
+
+    <!-- 의미: 선택한 요리의 bingredient 값 출력 / 이유: 추천 당시 보유한 식재료 목록 확인 -->
+    <p>{{board.bingredient}}</p>
+
+    <!-- 의미: 추가 식재료 영역 제목 출력 / 이유: 추가로 필요한 식재료 정보 구분 -->
+    <h2>필요한 재료</h2>
+
+    <!-- 의미: 선택한 요리의 bneed 값 출력 / 이유: 추가로 필요한 식재료 목록 확인 -->
+    <p>{{board.bneed}}</p>
+
+    <!-- 의미: 조리 방법 영역 제목 출력 / 이유: 요리 만드는 방법 구분 -->
+    <h2>만드는 법</h2>
+
+    <!-- 의미: 선택한 요리의 brecipe 값 출력 / 이유: 요리 만드는 방법과 순서 확인 -->
+    <p>{{board.brecipe}}</p>
+
+    <!-- 의미: 선택한 요리의 bdate 값 출력 / 이유: 추천 요리 저장 날짜 확인 -->
+    <p>저장 날짜 : {{board.bdate}}</p>
+
+    <!-- 의미: 추천 요리 목록 URL 연결 / 이유: 상세 정보 확인 후 목록 페이지 이동 -->
+    <a href="/board/blist/">목록으로</a>
+
+</body>
+</html>
